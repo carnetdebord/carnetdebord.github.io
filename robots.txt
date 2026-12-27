@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://carnetdebord.github.io/sitemap.xml
