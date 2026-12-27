@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://carnetdebord.github.io/';
+const SITE = 'https://revuecarnetdebord.fr/';
 const NOM = 'Carnet de bord';
 const DESC = 'Revue de géopolitique et de finance.';
 const PAPIER = '#f3efe4';
