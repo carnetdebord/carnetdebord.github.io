@@ -4,7 +4,6 @@ couverture: Iran : une / guerre dans / l’impasse
 chapo: Le régime a survécu aux bombes, mais sa plus grande vulnérabilité se trouve peut-être dans le panier de courses des Iraniens.
 date: 2026-12-27
 numero: 1
-une: oui
 rubrique: Conflits
 region: Asie
 zone: Iran

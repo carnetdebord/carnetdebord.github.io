@@ -129,6 +129,8 @@ function lire(f) {
   a.lieux = chemin(adresse(a.zone || a.region));
   a.theme = a.theme ? adresse(a.theme) : '';
   a.classe = [...a.lieux, ...(a.theme ? chemin(a.theme) : a.rubrique === 'Économie' ? [ECO] : [])];
+  if (a.image && !fs.existsSync(path.join('images', a.image))) stop(f, `image « ${a.image} » absente du dossier images`);
+  if (a.image && !a.alt) stop(f, 'champ « alt » manquant : décris l’image en une phrase');
   a.numero = Number(a.numero);
   a.lignes = a.couverture ? a.couverture.split(' / ') : couper(a.titre);
   a.dateTexte = new Date(a.date + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -206,7 +208,7 @@ const LOGO = '<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-
 function page({ titre, desc, url, racine, num, nav, contenu, scripts = '', article, classe = '' }) {
   const ld = article ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: article.titre, description: article.chapo, datePublished: article.date, inLanguage: 'fr', url, author: { '@type': 'Organization', name: NOM }, publisher: { '@type': 'Organization', name: NOM } }).replace(/</g, '\\u003c')}</script>` : '';
   return `<!doctype html>
-<html lang="fr" style="--c:${esc(num.couleur)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(titre)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="${article ? 'article' : 'website'}"><meta property="og:site_name" content="${NOM}"><meta property="og:title" content="${esc(titre)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:locale" content="fr_FR"><meta name="theme-color" content="${PAPIER}">
+<html lang="fr" style="--c:${esc(num.couleur)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(titre)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="${article ? 'article' : 'website'}"><meta property="og:site_name" content="${NOM}"><meta property="og:title" content="${esc(titre)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${article && article.image ? `<meta property="og:image" content="${SITE}images/${article.image}"><meta name="twitter:card" content="summary_large_image">` : ''}<meta property="og:locale" content="fr_FR"><meta name="theme-color" content="${PAPIER}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Libre+Caslon+Condensed:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
 <link rel="icon" href="${racine}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${racine}style.css">${ld}</head>
 <body data-racine="${racine}"${classe ? ` class="${classe}"` : ''}>
@@ -297,8 +299,9 @@ async function main() {
     fs.mkdirSync(dir, { recursive: true });
     const pale = a.une !== 'oui' && i % 2;
     fs.writeFileSync(path.join(dir, 'carte.svg'), carte(a, pale ? num.couleur : PAPIER, pale ? PAPIER : num.couleur));
-    const c = corps(a.corps);
-    const contenu = `<article><header class="open"><div><p class="k">${esc(a.rubrique)}. ${a.lieux.map((id) => `<a href="${r}#${id}">${esc(LIEUX[id].n)}</a>`).join(', ')}.${a.theme ? ` <a href="${r}#${a.theme}">${esc(LIEUX[a.theme].n)}</a>.` : ''} <time datetime="${a.date}">${a.dateTexte}</time></p><h1>${esc(a.titre)}</h1><p class="chapo">${esc(a.chapo)}</p></div><figure class="map">${carte(a, PAPIER, num.couleur, true)}</figure></header><div class="txt"><div>${c.texte}</div>${c.marge ? `<div class="marge">${c.marge}</div>` : ''}</div></article>`;
+    const c = corps(a.corps), carteArticle = carte(a, PAPIER, num.couleur, true);
+    if (a.image) c.marge = `<figure class="map">${carteArticle}</figure>${c.marge}`; // la photo prend la place de la carte, qui passe dans la marge
+    const contenu = `<article><header class="open"><div><p class="k">${esc(a.rubrique)}. ${a.lieux.map((id) => `<a href="${r}#${id}">${esc(LIEUX[id].n)}</a>`).join(', ')}.${a.theme ? ` <a href="${r}#${a.theme}">${esc(LIEUX[a.theme].n)}</a>.` : ''} <time datetime="${a.date}">${a.dateTexte}</time></p><h1>${esc(a.titre)}</h1><p class="chapo">${esc(a.chapo)}</p></div>${a.image ? `<figure class="photo"><img src="${r}images/${a.image}" alt="${esc(a.alt)}">${a.legende ? `<figcaption>${esc(a.legende)}</figcaption>` : ''}</figure>` : `<figure class="map">${carteArticle}</figure>`}</header><div class="txt"><div>${c.texte}</div>${c.marge ? `<div class="marge">${c.marge}</div>` : ''}</div></article>`;
     fs.writeFileSync(path.join(dir, 'index.html'), page({ titre: `${a.titre} | ${NOM}`, desc: a.chapo, url: `${SITE}articles/${a.id}/`, racine: r, num, nav: menu(r, nums), contenu, article: a, scripts: `<script src="${r}cartes.js" defer></script>\n` }));
   });
 
