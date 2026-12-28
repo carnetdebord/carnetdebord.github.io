@@ -259,7 +259,7 @@ function accueil(num, tous, nums, racine) {
 ${reste.length ? `<section class="aussi" id="aussi"><h2>À lire aussi</h2>${reste.map((a) => `<a href="${lien(a)}">${vignette(a, racine)}<i>${esc(a.zone || a.region)}</i><b>${esc(a.titre)}</b></a>`).join('')}</section>` : ''}
 <section class="pan" id="pan" aria-live="polite" hidden></section>
 <svg class="globe" id="g1" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
-<section class="brv"><h2>Brèves</h2><ol id="br"><li>Chargement des actualités…</li></ol><small>Flux automatique RFI Monde</small>
+<section class="brv"><h2>Brèves</h2><ol id="br"><li>Chargement des actualités…</li></ol><small>Sélection automatique de la presse</small>
 <nav class="eco" aria-label="Économie"><h2><a href="#${ECO}" data-l="${ECO}">Économie</a></h2>${Object.keys(THEMES).map((t) => { const id = adresse(t), n = tous.filter((a) => a.theme === id).length; return `<a href="#${id}" data-l="${id}"${n ? '' : ' class="vide"'}>${esc(t)}${n ? ` <small>(${n})</small>` : ''}</a>`; }).join('')}</nav></section>`;
   const scripts = `<script type="application/json" id="donnees">${JSON.stringify(donnees).replace(/</g, '\\u003c')}</script>
 ${['d3-array', 'd3-geo', 'topojson-client'].map((x) => `<script src="${racine}vendor/${x}.min.js" defer></script>`).join('')}<script src="${racine}cartes.js" defer></script><script src="${racine}site.js" defer></script>

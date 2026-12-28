@@ -110,7 +110,7 @@
     tourner();
   }).catch((e) => console.error('Carte du monde indisponible :', e));
 
-  // Brèves RFI
+  // Brèves
   fetch(racine + 'news.json?t=' + Date.now()).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((items) => {
     const L = [];
     for (const n of Array.isArray(items) ? items : []) {
@@ -118,7 +118,7 @@
       const li = mk('li'), d = new Date(n.date || NaN), a = mk('a', n.title);
       const jour = Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' });
       a.href = n.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      li.append(mk('time', [jour, n.time].filter(Boolean).join(', ')), a);
+      li.append(mk('time', [n.source, jour, n.time].filter(Boolean).join(', ')), a);
       L.push(li);
     }
     if (!L.length) throw new Error('liste vide');
