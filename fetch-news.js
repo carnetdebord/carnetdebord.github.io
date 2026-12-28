@@ -23,7 +23,7 @@ const SUJET = {
   fin: /\b(bourses?|marches? (financiers?|mondiaux|obligataires?|actions)|wall street|cac 40|nasdaq|banques? centrales?|bce|fed|reserve federale|taux|inflation|dettes?|obligations?|obligataires?|deficits?|budgets?|fmi|banque mondiale|dollars?|euro|yuan|yen|rouble|devises?|monnaies?|crypto\w*|bitcoin|petrole|petroliers?|gaz|opep|matieres premieres|metaux|terres rares|cuivre|uranium|cereales|ble|droits de douane|douaniers?|commerciales?|commerce mondial|exportations?|importations?|exporter|export|puces|semi-conducteurs|sanctions?|embargo|recession|croissance|pib|brics|fonds souverains?)\b/
 };
 // Écarté d'office : faits divers, fêtes, sport, culture, émissions, et politique intérieure française.
-const HORS_SUJET = /\b(concerts?|bousculade|fetes?|noel|reveillon|nouvel an|recettes?|vins?|mode|festival|films?|series?|musique|chanteu\w*|acteurs?|actrices?|celebrit\w*|football|foot|match|coupe du monde|ligue|jo|tennis|rugby|mercato|meteo|canicule|incendie|accidents?|meurtres?|assassinat d.un|viol\w*|disparition|crash|sante|tele|podcast|horoscope|marine le pen|bardella|melenchon|lisnard|matignon|presidentielle 2027|municipales|le journal|revue de presse|en images|video|quiz)\b/;
+const HORS_SUJET = /\b(concerts?|bousculade|fetes?|noel|reveillon|nouvel an|recettes?|vins?|mode|festival|films?|series?|musique|chanteu\w*|acteurs?|actrices?|celebrit\w*|football|foot|match|coupe du monde|ligue|jo|tennis|rugby|mercato|meteo|canicule|incendie|accidents?|meurtres?|assassinat d.un|viols?|disparition|crash|sante|tele|podcast|horoscope|marine le pen|bardella|melenchon|lisnard|matignon|presidentielle 2027|municipales|le journal|revue de presse|en images|video|quiz)\b/;
 const ECARTER = /\/(podcasts?|emissions?|%C3%A9missions?|sports?|culture|people|vid[eé]os?|journal|faits-divers|meteo|tv-programmes)(\/|-|$)/i;
 
 const entites = { amp: '&', lt: '<', gt: '>', quot: '"', apos: '’', nbsp: ' ', laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', hellip: '…', eacute: 'é', egrave: 'è', agrave: 'à', ccedil: 'ç' };
@@ -31,7 +31,7 @@ const texte = (s) => (s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
   .replace(/&(\w+);/g, (m, n) => entites[n] ?? m).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').replace(/'/g, '’').trim();
 // Titres : guillemets français, sans les étiquettes du type « TEMOIGNAGES. »
-const propre = (t) => t.replace(/^(?:[A-ZÀ-Ü][A-ZÀ-Ü -]{4,}[.:]|(?:direct|en direct|reportage|vrai ou faux)\s*[.:])\s*/i, (m) => (m === m.toUpperCase() || /^(en direct|direct|reportage|vrai)/i.test(m) ? '' : m)).replace(/"([^"]+)"/g, '«\u00a0$1\u00a0»').replace(/(\S) ?([:;!?»])(?=\s|$)/g, '$1\u00a0$2').replace(/\u00a0+/g, '\u00a0').replace(/^«\s*/, '«\u00a0');
+const propre = (t) => t.replace(/^(?:[A-ZÀ-Ü][A-ZÀ-Ü -]{4,}[.:]|(?:direct|en direct|reportage|vrai ou faux)\s*[.:])\s*/i, (m) => (m === m.toUpperCase() || /^(en direct|direct|reportage|vrai)/i.test(m) ? '' : m)).replace(/[“”]/g, '"').replace(/"([^"]+)"/g, '«\u00a0$1\u00a0»').replace(/(\S) ?([:;!?»])(?=\s|$)/g, '$1\u00a0$2').replace(/\u00a0+/g, '\u00a0').replace(/^«\s*/, '«\u00a0');
 const balise = (bloc, nom) => bloc.match(new RegExp(`<${nom}(?:\\s[^>]*)?>([\\s\\S]*?)</${nom}>`))?.[1];
 
 const plat = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u00a0/g, ' ');
