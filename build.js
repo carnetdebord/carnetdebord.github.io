@@ -213,10 +213,10 @@ function page({ titre, desc, url, racine, num, nav, contenu, scripts = '', artic
 <link rel="icon" href="${racine}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${racine}style.css">${ld}</head>
 <body data-racine="${racine}"${classe ? ` class="${classe}"` : ''}>
 <header class="mast"><a class="logo" href="${racine}">${LOGO}${NOM}</a>
-<div class="line"><span>Géopolitique et finance</span><nav aria-label="Principale">${nav}</nav><span>Numéro ${num.numero}, ${esc(num.mois)}</span></div></header>
+<div class="line"><span>Géopolitique et finance</span><nav aria-label="Principale">${nav}</nav></div></header>
 ${bandeau(racine)}
 <main id="contenu">${contenu}</main>
-<footer><span class="logo">${NOM}</span><p>Site en version bêta</p></footer>
+<footer><span class="logo">${NOM}</span></footer>
 <script src="${racine}menu.js" defer></script>
 ${scripts}</body></html>
 `;
