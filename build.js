@@ -214,8 +214,9 @@ function page({ titre, desc, url, racine, num, nav, contenu, scripts = '', artic
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Libre+Caslon+Condensed:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
 <link rel="icon" href="${racine}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${racine}style.css">${ld}</head>
 <body data-racine="${racine}"${classe ? ` class="${classe}"` : ''}>
-<header class="mast"><a class="logo" href="${racine}">${LOGO}${NOM}</a>
-<div class="line"><p class="exergue"><q>${CITATION[0]}</q> <cite>${CITATION[1]}, <i>${CITATION[2]}</i>, ${CITATION[3]}</cite></p><nav aria-label="Principale">${nav}</nav></div></header>
+<header class="mast"><div class="tete"><a class="logo" href="${racine}">${LOGO}${NOM}</a>
+<p class="exergue"><q>${CITATION[0]}</q> <cite>${CITATION[1]}, <i>${CITATION[2]}</i>, ${CITATION[3]}</cite></p></div>
+<div class="line"><nav aria-label="Principale">${nav}</nav></div></header>
 ${bandeau(racine)}
 <main id="contenu">${contenu}</main>
 <footer><span class="logo">${NOM}</span></footer>
