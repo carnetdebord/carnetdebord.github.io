@@ -5,6 +5,7 @@ const path = require('path');
 
 const SITE = 'https://revuecarnetdebord.fr/';
 const NOM = 'Carnet de bord';
+const CITATION = ['La guerre n’est pas seulement l’effondrement du système international, elle en est aussi l’une des institutions.', 'Hedley Bull', 'The Anarchical Society', '1977'];
 const MESURE = 'https://revuecarnetdebord.goatcounter.com/count'; // statistiques sans cookies
 const DESC = 'Revue de géopolitique et de finance.';
 const PAPIER = '#f3efe4';
@@ -214,7 +215,7 @@ function page({ titre, desc, url, racine, num, nav, contenu, scripts = '', artic
 <link rel="icon" href="${racine}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${racine}style.css">${ld}</head>
 <body data-racine="${racine}"${classe ? ` class="${classe}"` : ''}>
 <header class="mast"><a class="logo" href="${racine}">${LOGO}${NOM}</a>
-<div class="line"><span>Géopolitique et finance</span><nav aria-label="Principale">${nav}</nav></div></header>
+<div class="line"><p class="exergue"><q>${CITATION[0]}</q> <cite>${CITATION[1]}, <i>${CITATION[2]}</i>, ${CITATION[3]}</cite></p><nav aria-label="Principale">${nav}</nav></div></header>
 ${bandeau(racine)}
 <main id="contenu">${contenu}</main>
 <footer><span class="logo">${NOM}</span></footer>
@@ -225,7 +226,7 @@ ${scripts}<script data-goatcounter="${MESURE}" async src="https://gc.zgo.at/coun
 }
 
 // Bandeau des régions, sur toutes les pages. Chaque rubrique a son adresse : accueil#iran.
-let TOUS = [];
+let TOUS = [], PLUSIEURS = false;
 function bandeau(racine) {
   const nb = (id) => TOUS.filter((a) => a.classe.includes(id)).length;
   const lien = (id, nom, cl = '') => `<a href="${racine}#${id}" class="${[cl, nb(id) ? '' : 'vide'].filter(Boolean).join(' ')}">${esc(nom || LIEUX[id].n)}${nb(id) ? ` <small>(${nb(id)})</small>` : ''}</a>`;
@@ -236,7 +237,7 @@ function bandeau(racine) {
     if (!groupes.length) return lien(r, '', 'r1').replace('<a ', `<a data-r="${r}" `);
     const simple = groupes.every((g) => !de(g).length);
     return `<details name="rg"${r === ECO ? ' class="theme"' : ''}><summary class="r1" data-r="${r}">${esc(LIEUX[r].n)}</summary><div class="menu${simple ? ' simple' : ''}">${lien(r, `Tout voir : ${LIEUX[r].n}`, 'tout')}${groupes.map((g) => `<div class="gr">${lien(g, '', 'gt')}${LIEUX[g].d ? `<p>${esc(LIEUX[g].d)}</p>` : ''}${de(g).length ? `<ul><li class="tel">${lien(g, `Tout : ${LIEUX[g].n}`)}</li>${de(g).map((x) => `<li>${lien(x)}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div></details>`;
-  }).join('')}</nav>`;
+  }).join('')}<a class="r1 pg" href="${racine}articles/">Articles</a>${PLUSIEURS ? `<a class="r1 pg" href="${racine}numeros/">Numéros</a>` : ''}</nav>`;
 }
 
 // Menu : sur téléphone, les onglets de l'accueil remplacent les colonnes.
@@ -298,6 +299,7 @@ async function main() {
   fs.rmSync('numeros', { recursive: true, force: true });
 
   TOUS = tous;
+  PLUSIEURS = nums.length > 1;
   const carte = cartographe(geo, topo);
   tous.forEach((a, i) => {
     const num = nums.find((n) => n.numero === a.numero), dir = path.join('articles', a.id), r = '../../';
