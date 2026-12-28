@@ -10,6 +10,9 @@ region: Amérique
 zone: Amérique latine
 theme: Commerce et sanctions
 pays: Cuba
+image: cuba-maison-blanche.jpg
+alt: Un homme de dos, coiffé d’un chapeau de paille, brandit un drapeau cubain devant les grilles de la Maison-Blanche
+legende: Rassemblement devant la Maison-Blanche, à Washington. Photo d’illustration, prise avant les frappes.
 ---
 
 Des F-35 américains ont visé le port de La Havane lundi 28 décembre, sur ordre de Donald Trump. Le président américain affirme avoir détruit un site militaire où Cuba mettrait au point des drones d’attaque. La Havane invoque de son côté son droit à se défendre.
