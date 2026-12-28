@@ -10,6 +10,10 @@ region: Amérique
 zone: Amérique latine
 theme: Commerce et sanctions
 pays: Cuba
+image: cuba-drapeau.jpg
+alt: Des silhouettes, mains levées, se devinent derrière un drapeau cubain tendu à contre-jour
+legende: Des silhouettes derrière un drapeau cubain. Photo d’illustration.
+credit: Pixabay
 ---
 
 Des F-35 américains ont visé le port de La Havane lundi 28 décembre, sur ordre de Donald Trump. Le président américain affirme avoir détruit un site militaire où Cuba mettrait au point des drones d’attaque. La Havane invoque de son côté son droit à se défendre.
