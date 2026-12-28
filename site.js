@@ -26,10 +26,10 @@
       q('.repere').setAttribute('transform', xy ? `translate(${xy})` : 'translate(999)');
     };
     // Noms posés une fois le globe arrêté : capitale et grandes villes pour un pays, capitales seules pour plusieurs.
-    let choisis = [];
+    let choisis = [], bouge = false;
     const nommer = () => {
       const w = el.getBoundingClientRect().width;
-      if (!V || !w) return;
+      if (!V || !w || bouge) return;
       const u = 400 / w, E = [];
       const mettre = (k, t, ll) => { const xy = p(ll); if (xy && d3.geoDistance(ll, at) < 1.35 && Math.hypot(...xy) < 178) E.push({ x: xy[0], y: xy[1], t, k, s: 1 }); };
       const C = choisis.map((c) => V[c]).filter(Boolean).sort((a, b) => b.a - a.a);
@@ -41,6 +41,7 @@
     document.fonts.ready.then(nommer);
     return (to, ids, but = 1) => {
       choisis = ids || [];
+      bouge = true;
       q('.noms').replaceChildren();
       hi = ids && world ? { type: 'FeatureCollection', features: world.c.filter((f) => ids.includes(f.id)) } : null;
       // Trop petit pour la carte du monde (Singapour, Maldives) : un repère à la place.
@@ -55,7 +56,7 @@
         zoom = Math.max(1, z0 + (but - z0) * e - recul * Math.sin(Math.PI * k));
         if (k === 1) zoom = but;
         draw();
-        if (k < 1) raf = requestAnimationFrame(step); else nommer();
+        if (k < 1) raf = requestAnimationFrame(step); else { bouge = false; nommer(); }
       };
       step(t0);
     };
@@ -83,6 +84,7 @@
     document.querySelectorAll('.r1').forEach((x) => x.classList.toggle('ici', x.dataset.r === region));
     document.querySelectorAll('.eco a').forEach((x) => x.classList.toggle('ici', x.dataset.l === lieu));
     $('bloc-une').hidden = !!lieu;
+    if ($('aussi')) $('aussi').hidden = !!lieu;
     $('pan').hidden = !lieu;
     if (lieu !== avant) tourner();
     if (lieu) {

@@ -242,18 +242,21 @@ const menu = (racine, nums, onglets) => `${onglets
   ? '<a class="tab" data-v="une" href="#une">À la une</a><a class="tab" data-v="regions" href="#regions">Rubriques</a><a class="tab" data-v="breves" href="#breves">Brèves</a>'
   : `<a href="${racine}">À la une</a><a class="tab" href="${racine}#regions">Rubriques</a>`}<a href="${racine}articles/">Articles</a>${nums.length > 1 ? `<a href="${racine}numeros/">Numéros</a>` : ''}`;
 
+// Photo de l'article, ou sa carte s'il n'en a pas.
+const vignette = (a, racine, lazy) => (a.image ? `<img src="${racine}images/${a.image}" alt="${esc(a.alt)}"${lazy ? ' loading="lazy"' : ''}>` : `<img src="${racine}articles/${a.id}/carte.svg" alt="Carte : ${esc(a.pays)}"${lazy ? ' loading="lazy"' : ''}>`);
+
 function accueil(num, tous, nums, racine) {
   const du = tous.filter((a) => a.numero === num.numero);
   const une = du.find((a) => a.une === 'oui') || du[0];
   const reste = du.filter((a) => a !== une).slice(0, 3);
   const lien = (a) => `${racine}articles/${a.id}/`;
   const lignes = une ? une.lignes : ['Premier', 'numéro en', 'préparation'];
-  const spans = lignes.map((l) => `<span>${esc(l)} </span>`).join('');
-  // Un titre long ou sur plus de trois lignes est réduit pour tenir dans la colonne.
-  const k = Math.min(1, 12 / Math.max(...lignes.map((l) => l.length)), 3 / lignes.length).toFixed(2);
+  const titre = lignes.join(' ');
+  const k = Math.min(1, 34 / titre.length).toFixed(2); // un titre long est réduit
   const donnees = { globe: une ? une.centre : [20, 20], codes: une ? une.codes : [], lieux: LIEUX, articles: tous.map((a) => ({ t: a.titre, u: lien(a), l: a.classe, k: a.rubrique, d: a.dateTexte, c: a.codes })) };
   const contenu = `
-<section class="une" id="bloc-une" style="--k:${k}"><h1 class="t">${spans}</h1><div class="t in" aria-hidden="true">${spans}</div><div class="deck">${une ? `<p class="chapo">${esc(une.chapo)}</p><a class="btn" href="${lien(une)}">Lire l’article</a>` : '<p class="chapo">Les brèves sont déjà là.</p>'}${reste.length ? `<ul class="aussi">${reste.map((a) => `<li><a href="${lien(a)}"><i>${esc(a.zone || a.region)}</i> ${esc(a.titre)}</a></li>`).join('')}</ul>` : ''}</div></section>
+<section class="une" id="bloc-une" style="--k:${k}"><h1 class="t">${une ? `<a href="${lien(une)}">${esc(titre)}</a>` : esc(titre)}</h1>${une ? `<figure class="photo"><a href="${lien(une)}" tabindex="-1">${vignette(une, racine)}</a></figure><div class="deck"><p class="chapo">${esc(une.chapo)}</p><a class="btn" href="${lien(une)}">Lire l’article</a></div>` : '<p class="chapo">Les brèves sont déjà là.</p>'}</section>
+${reste.length ? `<section class="aussi" id="aussi"><h2>À lire aussi</h2>${reste.map((a) => `<a href="${lien(a)}">${vignette(a, racine)}<i>${esc(a.zone || a.region)}</i><b>${esc(a.titre)}</b></a>`).join('')}</section>` : ''}
 <section class="pan" id="pan" aria-live="polite" hidden></section>
 <svg class="globe" id="g1" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
 <section class="brv"><h2>Brèves</h2><ol id="br"><li>Chargement des actualités…</li></ol><small>Flux automatique RFI Monde</small>
@@ -269,7 +272,7 @@ function listeArticles(tous, nums, num) {
   const filtre = rub.length > 1 ? `<div class="chips" id="chips" role="group" aria-label="Filtrer par rubrique">${['Tout', ...rub].map((x, i) => `<button aria-pressed="${!i}">${x}</button>`).join('')}</div>` : '';
   return page({
     titre: `Articles | ${NOM}`, desc: `Tous les articles. ${DESC}`, url: `${SITE}articles/`, racine: '../', num, nav: menu('../', nums),
-    contenu: `<div class="top"><h1>Articles</h1>${filtre}</div><ul class="som" id="som">${tous.map((a) => `<li data-r="${a.rubrique}"><a href="${a.id}/"><span class="map"><img src="${a.id}/carte.svg" alt="" loading="lazy"></span><span><i class="k">${esc(a.rubrique)}, ${esc(a.zone || a.region)}</i><h2>${esc(a.titre)}</h2><p>${esc(a.chapo)}</p></span></a></li>`).join('')}</ul>`,
+    contenu: `<div class="top"><h1>Articles</h1>${filtre}</div><ul class="som" id="som">${tous.map((a) => `<li data-r="${a.rubrique}"><a href="${a.id}/"><span class="map">${vignette(a, '../', true)}</span><span><i class="k">${esc(a.rubrique)}, ${esc(a.zone || a.region)}</i><h2>${esc(a.titre)}</h2><p>${esc(a.chapo)}</p></span></a></li>`).join('')}</ul>`,
     scripts: filtre ? `<script>{const c=document.getElementById('chips');c.onclick=e=>{if(e.target.tagName!=='BUTTON')return;const r=e.target.textContent;c.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));document.querySelectorAll('#som li').forEach(l=>{l.hidden=r!=='Tout'&&l.dataset.r!==r})}}</script>\n` : ''
   });
 }
