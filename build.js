@@ -5,6 +5,7 @@ const path = require('path');
 
 const SITE = 'https://revuecarnetdebord.fr/';
 const NOM = 'Carnet de bord';
+const MESURE = 'https://revuecarnetdebord.goatcounter.com/count'; // statistiques sans cookies
 const DESC = 'Revue de géopolitique et de finance.';
 const PAPIER = '#f3efe4';
 const RUBRIQUES = ['Géopolitique', 'Économie', 'Conflits', 'Crises'];
@@ -218,7 +219,8 @@ ${bandeau(racine)}
 <main id="contenu">${contenu}</main>
 <footer><span class="logo">${NOM}</span></footer>
 <script src="${racine}menu.js" defer></script>
-${scripts}</body></html>
+${scripts}<script data-goatcounter="${MESURE}" async src="https://gc.zgo.at/count.js"></script>${article ? `<script src="${racine}lecture.js" defer></script>` : ''}
+</body></html>
 `;
 }
 
