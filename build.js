@@ -8,7 +8,7 @@ const NOM = 'Carnet de bord';
 const CITATION = ['La guerre n’est pas seulement l’effondrement du système international, elle en est aussi l’une des institutions.', 'Hedley Bull', 'The Anarchical Society', '1977'];
 const MESURE = 'https://revuecarnetdebord.goatcounter.com/count'; // statistiques sans cookies
 const DESC = 'Revue de géopolitique et de finance.';
-const PAPIER = '#f3efe4';
+const PAPIER = '#ffffff';
 const RUBRIQUES = ['Géopolitique', 'Économie', 'Conflits', 'Crises'];
 // Thèmes, en plus de la région : champ « theme » de l'article. Nom : description affichée dans le menu.
 const THEMES = {

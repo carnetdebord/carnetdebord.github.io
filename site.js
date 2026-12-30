@@ -4,7 +4,7 @@
   const still = matchMedia('(prefers-reduced-motion:reduce)');
   const racine = document.body.dataset.racine;
   const D = JSON.parse($('donnees').textContent);
-  const P = '#f3efe4';
+  const P = '#ffffff';
   let world, V = null;
 
   const globe = (id, disc) => {
