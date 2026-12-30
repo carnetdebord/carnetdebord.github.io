@@ -55,6 +55,9 @@ const ajouter = (n, p) => {
   return id;
 };
 
+// Empreinte du contenu, ajoutée aux adresses des styles et scripts : les navigateurs rechargent dès qu'un fichier change.
+const v = (f) => `${f}?v=${require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}`;
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 for (const [region, [, zones]] of Object.entries(REGIONS)) {
   const p = ajouter(region, '');
@@ -212,7 +215,7 @@ function page({ titre, desc, url, racine, num, nav, contenu, scripts = '', artic
   return `<!doctype html>
 <html lang="fr" style="--c:${esc(num.couleur)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(titre)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:type" content="${article ? 'article' : 'website'}"><meta property="og:site_name" content="${NOM}"><meta property="og:title" content="${esc(titre)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${article && article.image ? `<meta property="og:image" content="${SITE}images/${article.image}"><meta name="twitter:card" content="summary_large_image">` : ''}<meta property="og:locale" content="fr_FR"><meta name="theme-color" content="${PAPIER}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Libre+Caslon+Condensed:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
-<link rel="icon" href="${racine}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${racine}style.css">${ld}</head>
+<link rel="icon" href="${racine}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${racine}${v('style.css')}">${ld}</head>
 <body data-racine="${racine}"${classe ? ` class="${classe}"` : ''}>
 <header class="mast"><div class="tete"><a class="logo" href="${racine}">${LOGO}${NOM}</a>
 <p class="exergue"><q>${CITATION[0]}</q> <cite>${CITATION[1]}, <i>${CITATION[2]}</i>, ${CITATION[3]}</cite></p></div>
@@ -220,8 +223,8 @@ function page({ titre, desc, url, racine, num, nav, contenu, scripts = '', artic
 ${bandeau(racine)}
 <main id="contenu">${contenu}</main>
 <footer><span class="logo">${NOM}</span></footer>
-<script src="${racine}menu.js" defer></script>
-${scripts}<script data-goatcounter="${MESURE}" async src="https://gc.zgo.at/count.js"></script>${article ? `<script src="${racine}lecture.js" defer></script>` : ''}
+<script src="${racine}${v('menu.js')}" defer></script>
+${scripts}<script data-goatcounter="${MESURE}" async src="https://gc.zgo.at/count.js"></script>${article ? `<script src="${racine}${v('lecture.js')}" defer></script>` : ''}
 </body></html>
 `;
 }
@@ -266,7 +269,7 @@ ${reste.length ? `<section class="aussi" id="aussi"><h2>À lire aussi</h2>${rest
 <section class="brv"><h2>Brèves</h2><ol id="br"><li>Chargement des actualités…</li></ol><small>Sélection automatique de la presse</small>
 <nav class="eco" aria-label="Économie"><h2><a href="#${ECO}" data-l="${ECO}">Économie</a></h2>${Object.keys(THEMES).map((t) => { const id = adresse(t), n = tous.filter((a) => a.theme === id).length; return `<a href="#${id}" data-l="${id}"${n ? '' : ' class="vide"'}>${esc(t)}${n ? ` <small>(${n})</small>` : ''}</a>`; }).join('')}</nav></section>`;
   const scripts = `<script type="application/json" id="donnees">${JSON.stringify(donnees).replace(/</g, '\\u003c')}</script>
-${['d3-array', 'd3-geo', 'topojson-client'].map((x) => `<script src="${racine}vendor/${x}.min.js" defer></script>`).join('')}<script src="${racine}cartes.js" defer></script><script src="${racine}site.js" defer></script>
+${['d3-array', 'd3-geo', 'topojson-client'].map((x) => `<script src="${racine}${v(`vendor/${x}.min.js`)}" defer></script>`).join('')}<script src="${racine}${v('cartes.js')}" defer></script><script src="${racine}${v('site.js')}" defer></script>
 `;
   return { nav: menu(racine, nums, true), contenu, scripts, classe: 'front' };
 }
@@ -310,7 +313,7 @@ async function main() {
     const c = corps(a.corps), carteArticle = carte(a, PAPIER, num.couleur, true);
     if (a.image) c.marge = `<figure class="map">${carteArticle}</figure>${c.marge}`; // la photo prend la place de la carte, qui passe dans la marge
     const contenu = `<article><header class="open"><div><p class="k">${esc(a.rubrique)}. ${a.lieux.map((id) => `<a href="${r}#${id}">${esc(LIEUX[id].n)}</a>`).join(', ')}.${a.theme ? ` <a href="${r}#${a.theme}">${esc(LIEUX[a.theme].n)}</a>.` : ''} <time datetime="${a.date}">${a.dateTexte}</time></p><h1>${esc(a.titre)}</h1><p class="chapo">${esc(a.chapo)}</p></div>${a.image ? `<figure class="photo"><img src="${r}images/${a.image}" alt="${esc(a.alt)}">${a.legende || a.credit ? `<figcaption>${esc(a.legende || '')}${a.credit ? ` <span class="credit">${/^(Pixabay|Pexels|Unsplash)/.test(a.credit) ? 'Photo : ' : '© '}${esc(a.credit)}</span>` : ''}</figcaption>` : ''}</figure>` : `<figure class="map">${carteArticle}</figure>`}</header><div class="txt"><div>${c.texte}</div>${c.marge ? `<div class="marge">${c.marge}</div>` : ''}</div></article>`;
-    fs.writeFileSync(path.join(dir, 'index.html'), page({ titre: `${a.titre} | ${NOM}`, desc: a.chapo, url: `${SITE}articles/${a.id}/`, racine: r, num, nav: menu(r, nums), contenu, article: a, scripts: `<script src="${r}cartes.js" defer></script>\n` }));
+    fs.writeFileSync(path.join(dir, 'index.html'), page({ titre: `${a.titre} | ${NOM}`, desc: a.chapo, url: `${SITE}articles/${a.id}/`, racine: r, num, nav: menu(r, nums), contenu, article: a, scripts: `<script src="${r}${v('cartes.js')}" defer></script>\n` }));
   });
 
   // Thèmes : le globe montre les pays des articles du thème, ou le monde s'il n'y en a pas.

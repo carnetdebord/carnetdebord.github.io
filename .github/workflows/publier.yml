@@ -3,7 +3,7 @@ name: Fabriquer le site
 on:
   push:
     branches: [main]
-    paths: ['articles/*.md', 'numeros.json', 'build.js', 'package-lock.json']
+    paths: ['articles/*.md', 'images/**', 'numeros.json', 'build.js', '*.css', '*.js', 'package-lock.json']
   workflow_dispatch:
 
 permissions:
