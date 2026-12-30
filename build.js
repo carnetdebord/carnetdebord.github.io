@@ -210,6 +210,16 @@ function cartographe(geo, topo) {
 // ---------- Pages ----------
 const LOGO = '<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 40C26 36 14 35 6 37V12C14 10 26 11 32 15M32 40C38 36 50 35 58 37V12C50 10 38 11 32 15"/><path d="M3 14V40C11 38 24 39 32 44C40 39 53 38 61 40V14"/><path d="M52 3 22 27l11 3zM52 3 33 30l3 11z" style="fill:var(--p)"/></svg>';
 
+// Le « o » de « bord » est un petit globe. Il est dessiné une fois par page, puis réutilisé dans le pied.
+let GLOBE = '';
+function dessinerGlobe(geo, topo) {
+  const w = require('./outils/monde.js')(require('world-atlas/countries-110m.json'));
+  const terres = topo.merge(w, w.objects.countries.geometries).coordinates.map((coordinates) => ({ type: 'Polygon', coordinates })).filter((p) => geo.geoArea(p) > 0.012);
+  const g = geo.geoPath(geo.geoOrthographic().rotate([-18, -18]).scale(46).translate([50, 50])).digits(1);
+  GLOBE = `<circle class="gm" cx="50" cy="50" r="46"/><path class="gt" d="${g({ type: 'GeometryCollection', geometries: terres })}"/><path class="gg" d="${g(geo.geoGraticule().step([30, 30])())}"/><circle class="gb" cx="50" cy="50" r="46"/>`;
+}
+const nomGlobe = (copie) => `<span aria-hidden="true">Carnet de b<svg class="o" viewBox="0 0 100 100">${copie ? '<use href="#globe-o"/>' : `<g id="globe-o">${GLOBE}</g>`}</svg>rd</span>`;
+
 function page({ titre, desc, url, racine, num, nav, contenu, scripts = '', article, classe = '' }) {
   const ld = article ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: article.titre, description: article.chapo, datePublished: article.date, inLanguage: 'fr', url, author: { '@type': 'Organization', name: NOM }, publisher: { '@type': 'Organization', name: NOM } }).replace(/</g, '\\u003c')}</script>` : '';
   return `<!doctype html>
@@ -217,12 +227,12 @@ function page({ titre, desc, url, racine, num, nav, contenu, scripts = '', artic
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Libre+Caslon+Condensed:wght@700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
 <link rel="icon" href="${racine}favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${racine}${v('style.css')}">${ld}</head>
 <body data-racine="${racine}"${classe ? ` class="${classe}"` : ''}>
-<header class="mast"><div class="tete"><a class="logo" href="${racine}">${LOGO}${NOM}</a>
+<header class="mast"><div class="tete"><a class="logo" href="${racine}" aria-label="${NOM}, accueil">${LOGO}${nomGlobe()}</a>
 <p class="exergue"><q>${CITATION[0]}</q> <cite>${CITATION[1]}, <i>${CITATION[2]}</i>, ${CITATION[3]}</cite></p></div>
 <div class="line"><nav aria-label="Principale">${nav}</nav></div></header>
 ${bandeau(racine)}
 <main id="contenu">${contenu}</main>
-<footer><span class="logo">${NOM}</span></footer>
+<footer><span class="logo" role="img" aria-label="${NOM}">${nomGlobe(true)}</span></footer>
 <script src="${racine}${v('menu.js')}" defer></script>
 ${scripts}<script data-goatcounter="${MESURE}" async src="https://gc.zgo.at/count.js"></script>${article ? `<script src="${racine}${v('lecture.js')}" defer></script>` : ''}
 </body></html>
@@ -304,6 +314,7 @@ async function main() {
 
   TOUS = tous;
   PLUSIEURS = nums.length > 1;
+  dessinerGlobe(geo, topo);
   const carte = cartographe(geo, topo);
   tous.forEach((a, i) => {
     const num = nums.find((n) => n.numero === a.numero), dir = path.join('articles', a.id), r = '../../';
