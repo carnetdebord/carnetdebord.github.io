@@ -210,8 +210,7 @@ function cartographe(geo, topo) {
 // ---------- Pages ----------
 const LOGO = '<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 40C26 36 14 35 6 37V12C14 10 26 11 32 15M32 40C38 36 50 35 58 37V12C50 10 38 11 32 15"/><path d="M3 14V40C11 38 24 39 32 44C40 39 53 38 61 40V14"/><path d="M52 3 22 27l11 3zM52 3 33 30l3 11z" style="fill:var(--p)"/></svg>';
 
-// Boutons : l'avion en papier du logo s'envole au survol.
-const bouton = (t) => `<span>${t}</span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M34 2 3 19l11 4z"/><path d="M34 2 14 23l3 11z" opacity=".65"/></svg>`;
+const bouton = (t) => `<span>${t}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>`;
 
 // Le « o » de « bord » est un petit globe. Il est dessiné une fois par page, puis réutilisé dans le pied.
 let GLOBE = '';
