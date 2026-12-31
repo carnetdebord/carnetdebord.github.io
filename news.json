@@ -1,27 +1,43 @@
 [
   {
-    "date": "2026-12-31T10:13:31.000Z",
-    "title": "Secrétariat général de l’ONU : Antonio Guterres, un défenseur affiché de l’Afrique mais qui a peu pesé sur son sort",
-    "url": "https://www.rfi.fr/fr/afrique/20261231-secr%C3%A9tariat-g%C3%A9n%C3%A9ral-de-l-onu-antonio-guterres-un-d%C3%A9fenseur-affich%C3%A9-de-l-afrique-mais-qui-a-peu-pes%C3%A9-sur-son-sort",
+    "date": "2026-12-31T18:31:08.000Z",
+    "title": "Pneus enflammés et quartiers paralysés : à Beyrouth, le Hezbollah poursuit ses blocages",
+    "url": "https://www.rfi.fr/fr/moyen-orient/20261231-%C3%A0-beyrouth-le-hezbollah-provoque-blocages-et-embouteillages-pour-le-r%C3%A9veillon",
     "source": "RFI",
     "rubrique": "geo",
-    "time": "11:13"
+    "time": "19:31"
   },
   {
-    "date": "2026-12-31T10:00:55.000Z",
-    "title": "Guerre en Ukraine : début de la trêve sous médiation américaine",
-    "url": "https://www.france24.com/fr/vid%C3%A9o/20261231-guerre-en-ukraine-d%C3%A9but-de-la-tr%C3%AAve-sous-m%C3%A9diation-am%C3%A9ricaine",
+    "date": "2026-12-31T17:31:18.000Z",
+    "title": "De Wall Street à la menace quantique : une année de krach et de premières historiques pour le bitcoin",
+    "url": "https://www.lesechos.fr/finance-marches/marches-financiers/de-wall-street-a-la-menace-quantique-une-annee-de-krach-et-de-premieres-historiques-pour-le-bitcoin-2269990",
+    "source": "Les Echos",
+    "rubrique": "fin",
+    "time": "18:31"
+  },
+  {
+    "date": "2026-12-31T16:40:32.000Z",
+    "title": "Cuba : bloqués à l’étranger après les frappes américaines, la joie des Cubains de retour à La Havane",
+    "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261231-apr%C3%A8s-des-nuits-d-angoisse-dans-les-a%C3%A9roports-des-cubains-ont-pu-atterrir-%C3%A0-la-havane",
+    "source": "RFI",
+    "rubrique": "geo",
+    "time": "17:40"
+  },
+  {
+    "date": "2026-12-31T13:52:11.000Z",
+    "title": "La Finul au Liban (1978-2026) : près de cinquante ans de maintien de la paix controversé",
+    "url": "https://www.france24.com/fr/moyen-orient/20261231-finul-liban-bilan-mandat-israel-casques-bleus-maintien-paix-onu",
     "source": "France 24",
     "rubrique": "geo",
-    "time": "11:00"
+    "time": "14:52"
   },
   {
-    "date": "2026-12-31T09:51:36.000Z",
-    "title": "« Plus enclin à passer à l’action », Trump envisage de nouvelles frappes contre l’Iran",
-    "url": "https://www.courrierinternational.com/article/geopolitique-plus-enclin-a-passer-a-l-action-trump-envisage-de-nouvelles-frappes-contre-l-iran_299016",
-    "source": "Courrier international",
+    "date": "2026-12-31T11:46:57.000Z",
+    "title": "Iran : Donald Trump envisage de nouvelles frappes, selon plusieurs médias",
+    "url": "https://www.france24.com/fr/vid%C3%A9o/20261231-iran-donald-trump-envisage-de-nouvelles-frappes-selon-plusieurs-m%C3%A9dias",
+    "source": "France 24",
     "rubrique": "geo",
-    "time": "10:51"
+    "time": "12:46"
   },
   {
     "date": "2026-12-31T09:32:47.000Z",
@@ -30,21 +46,5 @@
     "source": "Les Echos",
     "rubrique": "fin",
     "time": "10:32"
-  },
-  {
-    "date": "2026-12-31T09:00:03.000Z",
-    "title": "Au Liban, le Hezbollah donne un tour « résolument putschiste » à sa mobilisation",
-    "url": "https://www.courrierinternational.com/article/analyse-au-liban-le-hezbollah-donne-un-tour-resolument-putschiste-a-sa-mobilisation_298950",
-    "source": "Courrier international",
-    "rubrique": "geo",
-    "time": "10:00"
-  },
-  {
-    "date": "2026-12-31T07:14:55.000Z",
-    "title": "Cyberarmée, faux DRH et IA : comment la Corée du Nord dérobe des milliards de dollars avec son « Bureau 121 »",
-    "url": "https://www.lesechos.fr/finance-marches/marches-financiers/cyberarmee-faux-drh-et-ia-comment-la-coree-du-nord-derobe-des-milliards-de-dollars-avec-son-bureau-121-2269841",
-    "source": "Les Echos",
-    "rubrique": "fin",
-    "time": "08:14"
   }
 ]
