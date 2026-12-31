@@ -210,8 +210,6 @@ function cartographe(geo, topo) {
 // ---------- Pages ----------
 const LOGO = '<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 40C26 36 14 35 6 37V12C14 10 26 11 32 15M32 40C38 36 50 35 58 37V12C50 10 38 11 32 15"/><path d="M3 14V40C11 38 24 39 32 44C40 39 53 38 61 40V14"/><path d="M52 3 22 27l11 3zM52 3 33 30l3 11z" style="fill:var(--p)"/></svg>';
 
-const bouton = (t) => `<span>${t}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>`;
-
 // Le « o » de « bord » est un petit globe. Il est dessiné une fois par page, puis réutilisé dans le pied.
 let GLOBE = '';
 function dessinerGlobe(geo, topo) {
@@ -274,7 +272,7 @@ function accueil(num, tous, nums, racine) {
   const k = Math.min(1, 34 / titre.length).toFixed(2); // un titre long est réduit
   const donnees = { globe: une ? une.centre : [20, 20], codes: une ? une.codes : [], lieux: LIEUX, articles: tous.map((a) => ({ t: a.titre, u: lien(a), l: a.classe, k: a.rubrique, d: a.dateTexte, c: a.codes })) };
   const contenu = `
-<section class="une" id="bloc-une" style="--k:${k}"><h1 class="t">${une ? `<a href="${lien(une)}">${esc(titre)}</a>` : esc(titre)}</h1>${une ? `<figure class="photo"><a href="${lien(une)}" tabindex="-1">${vignette(une, racine)}</a></figure><div class="deck"><p class="chapo">${esc(une.chapo)}</p><a class="btn" href="${lien(une)}">${bouton('Lire l’article')}</a></div>` : '<p class="chapo">Les brèves sont déjà là.</p>'}</section>
+<section class="une" id="bloc-une" style="--k:${k}"><h1 class="t">${une ? `<a href="${lien(une)}">${esc(titre)}</a>` : esc(titre)}</h1>${une ? `<figure class="photo"><a href="${lien(une)}" tabindex="-1">${vignette(une, racine)}</a></figure><div class="deck"><p class="chapo">${esc(une.chapo)}</p><a class="btn" href="${lien(une)}">Lire l’article</a></div>` : '<p class="chapo">Les brèves sont déjà là.</p>'}</section>
 ${reste.length ? `<section class="aussi" id="aussi"><h2>À lire aussi</h2>${reste.map((a) => `<a href="${lien(a)}">${vignette(a, racine)}<i>${esc(a.zone || a.region)}</i><b>${esc(a.titre)}</b></a>`).join('')}</section>` : ''}
 <section class="pan" id="pan" aria-live="polite" hidden></section>
 <svg class="globe" id="g1" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
