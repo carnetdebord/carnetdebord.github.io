@@ -1,11 +1,27 @@
 [
   {
-    "date": "2027-01-01T15:00:50.000Z",
-    "title": "« La liberté de choisir notre propre destin » : l’Union européenne met fin à ses importations de GNL russe",
-    "url": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/87915944196321/la-liberte-de-choisir-notre-propre-destin-lunion-europeenne-met-fin-a-ses-importations-de-gnl-russe",
+    "date": "2027-01-01T19:51:34.000Z",
+    "title": "Les sept élections qui pourraient changer le visage de l’Europe en 2027",
+    "url": "https://www.rfi.fr/fr/europe/20270101-les-sept-%C3%A9lections-qui-pourraient-changer-le-visage-de-l-europe-en-2027",
+    "source": "RFI",
+    "rubrique": "geo",
+    "time": "20:51"
+  },
+  {
+    "date": "2027-01-01T19:02:22.000Z",
+    "title": "Mali : une frappe de drone de l’armée tue 15 civils dans la région de Ménaka",
+    "url": "https://www.rfi.fr/fr/afrique/20270101-mali-une-frappe-de-drone-de-l-arm%C3%A9e-tue-15-civils-dans-la-r%C3%A9gion-de-m%C3%A9naka",
+    "source": "RFI",
+    "rubrique": "geo",
+    "time": "20:02"
+  },
+  {
+    "date": "2027-01-01T16:09:34.000Z",
+    "title": "Donald Trump impose 15 % de droits de douane sur le cuivre",
+    "url": "https://www.latribune.fr/article/entreprises-finance/3366553622707/donald-trump-impose-15-de-droits-de-douane-sur-le-cuivre",
     "source": "La Tribune",
     "rubrique": "fin",
-    "time": "16:00"
+    "time": "17:09"
   },
   {
     "date": "2027-01-01T14:35:23.000Z",
@@ -16,14 +32,6 @@
     "time": "15:35"
   },
   {
-    "date": "2027-01-01T13:43:58.000Z",
-    "title": "L’entrée d’Israël au Conseil d’administration de l’Unicef est «inacceptable», fustige Médecins sans frontières",
-    "url": "https://www.rfi.fr/fr/moyen-orient/20270101-l-entr%C3%A9e-d-isra%C3%ABl-au-conseil-d-administration-de-l-unicef-est-inacceptable-fustige-m%C3%A9decins-sans-fronti%C3%A8res",
-    "source": "RFI",
-    "rubrique": "geo",
-    "time": "14:43"
-  },
-  {
     "date": "2027-01-01T13:12:54.000Z",
     "title": "Haïti : plus de 300 militaires ivoiriens arrivés pour lutter contre les gangs",
     "url": "https://www.france24.com/fr/vid%C3%A9o/20270101-ha%C3%AFti-plus-de-300-militaires-ivoiriens-arriv%C3%A9s-pour-lutter-contre-les-gangs",
@@ -32,19 +40,11 @@
     "time": "14:12"
   },
   {
-    "date": "2027-01-01T12:11:54.000Z",
-    "title": "L’indispensable calendrier géopolitique 2027",
-    "url": "https://legrandcontinent.eu/fr/2027/01/01/lindispensable-calendrier-geopolitique-2027/",
-    "source": "Le Grand Continent",
-    "rubrique": "geo",
-    "time": "13:11"
-  },
-  {
-    "date": "2027-01-01T11:42:09.000Z",
-    "title": "Liban : le Hezbollah bloque à nouveau des routes à Beyrouth",
-    "url": "https://www.france24.com/fr/vid%C3%A9o/20270101-liban-le-hezbollah-bloque-%C3%A0-nouveau-des-routes-%C3%A0-beyrouth",
+    "date": "2027-01-01T12:47:04.000Z",
+    "title": "Gaza : 15 morts dont deux enfants dans des frappes et tirs israéliens",
+    "url": "https://www.france24.com/fr/vid%C3%A9o/20270101-gaza-15-morts-dont-deux-enfants-dans-des-frappes-et-tirs-isra%C3%A9liens",
     "source": "France 24",
     "rubrique": "geo",
-    "time": "12:42"
+    "time": "13:47"
   }
 ]
