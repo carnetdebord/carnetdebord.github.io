@@ -259,8 +259,11 @@ const menu = (racine, nums, onglets) => `${onglets
   ? '<a class="tab" data-v="une" href="#une">À la une</a><a class="tab" data-v="regions" href="#regions">Rubriques</a><a class="tab" data-v="breves" href="#breves">Brèves</a>'
   : `<a href="${racine}">À la une</a><a class="tab" href="${racine}#regions">Rubriques</a>`}<a href="${racine}articles/">Articles</a>${nums.length > 1 ? `<a href="${racine}numeros/">Numéros</a>` : ''}`;
 
+// Champ facultatif « cadrage » : part de l'image à garder quand elle est rognée, de 0 (gauche) à 100 (droite).
+const cadrer = (a) => (/^\d{1,3}$/.test(a.cadrage || '') ? ` style="object-position:${a.cadrage}% 35%"` : '');
+
 // Photo de l'article, ou sa carte s'il n'en a pas.
-const vignette = (a, racine, lazy) => (a.image ? `<img src="${racine}images/${a.image}" alt="${esc(a.alt)}"${lazy ? ' loading="lazy"' : ''}>` : `<img src="${racine}articles/${a.id}/carte.svg" alt="Carte : ${esc(a.pays)}"${lazy ? ' loading="lazy"' : ''}>`);
+const vignette = (a, racine, lazy) => (a.image ? `<img src="${racine}images/${a.image}" alt="${esc(a.alt)}"${cadrer(a)}${lazy ? ' loading="lazy"' : ''}>` : `<img src="${racine}articles/${a.id}/carte.svg" alt="Carte : ${esc(a.pays)}"${lazy ? ' loading="lazy"' : ''}>`);
 
 function accueil(num, tous, nums, racine) {
   const du = tous.filter((a) => a.numero === num.numero);
@@ -323,7 +326,7 @@ async function main() {
     fs.writeFileSync(path.join(dir, 'carte.svg'), carte(a, pale ? num.couleur : PAPIER, pale ? PAPIER : num.couleur));
     const c = corps(a.corps), carteArticle = carte(a, PAPIER, num.couleur, true);
     if (a.image) c.marge = `<figure class="map">${carteArticle}</figure>${c.marge}`; // la photo prend la place de la carte, qui passe dans la marge
-    const contenu = `<article><header class="open"><div><p class="k">${esc(a.rubrique)}. ${a.lieux.map((id) => `<a href="${r}#${id}">${esc(LIEUX[id].n)}</a>`).join(', ')}.${a.theme ? ` <a href="${r}#${a.theme}">${esc(LIEUX[a.theme].n)}</a>.` : ''} <time datetime="${a.date}">${a.dateTexte}</time></p><h1>${esc(a.titre)}</h1><p class="chapo">${esc(a.chapo)}</p></div>${a.image ? `<figure class="photo"><img src="${r}images/${a.image}" alt="${esc(a.alt)}">${a.legende || a.credit ? `<figcaption>${esc(a.legende || '')}${a.credit ? ` <span class="credit">${/^(Pixabay|Pexels|Unsplash)/.test(a.credit) ? 'Photo : ' : '© '}${esc(a.credit)}</span>` : ''}</figcaption>` : ''}</figure>` : `<figure class="map">${carteArticle}</figure>`}</header><div class="txt"><div>${c.texte}</div>${c.marge ? `<div class="marge">${c.marge}</div>` : ''}</div></article>`;
+    const contenu = `<article><header class="open"><div><p class="k">${esc(a.rubrique)}. ${a.lieux.map((id) => `<a href="${r}#${id}">${esc(LIEUX[id].n)}</a>`).join(', ')}.${a.theme ? ` <a href="${r}#${a.theme}">${esc(LIEUX[a.theme].n)}</a>.` : ''} <time datetime="${a.date}">${a.dateTexte}</time></p><h1>${esc(a.titre)}</h1><p class="chapo">${esc(a.chapo)}</p></div>${a.image ? `<figure class="photo"><img src="${r}images/${a.image}" alt="${esc(a.alt)}"${cadrer(a)}>${a.legende || a.credit ? `<figcaption>${esc(a.legende || '')}${a.credit ? ` <span class="credit">${/^(Pixabay|Pexels|Unsplash)/.test(a.credit) ? 'Photo : ' : '© '}${esc(a.credit)}</span>` : ''}</figcaption>` : ''}</figure>` : `<figure class="map">${carteArticle}</figure>`}</header><div class="txt"><div>${c.texte}</div>${c.marge ? `<div class="marge">${c.marge}</div>` : ''}</div></article>`;
     fs.writeFileSync(path.join(dir, 'index.html'), page({ titre: `${a.titre} | ${NOM}`, desc: a.chapo, url: `${SITE}articles/${a.id}/`, racine: r, num, nav: menu(r, nums), contenu, article: a, scripts: `<script src="${r}${v('cartes.js')}" defer></script>\n` }));
   });
 

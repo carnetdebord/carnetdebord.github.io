@@ -12,6 +12,8 @@ pays: Iran
 globe: 52, 18
 ---
 
+! Article écrit le 27 décembre 2026, avant la reprise des frappes. Lire [notre article du 1er janvier](https://revuecarnetdebord.fr/articles/iran-reprise-des-frappes/).
+
 Dix mois après son déclenchement, la guerre d’Iran n’a ni vainqueur ni issue visible. Tout a commencé le 28 février par l’offensive américano-israélienne, à laquelle Téhéran a répondu en frappant Israël et d’autres pays. Une trêve a tenu tant bien que mal au printemps, avant de voler en éclats le 8 juillet, à la suite d’attaques iraniennes contre des navires marchands. Le conflit se joue désormais surtout en mer : l’Iran verrouille le détroit d’Ormuz, Washington les ports iraniens. Pour la navigation, l’effet est brutal : selon Kpler et MarineTraffic, le trafic hebdomadaire dans la zone a chuté de 41 % en une semaine. Côté diplomatie, le nouveau guide suprême, Mojtaba Khamenei, n’avait toujours pas donné son feu vert à des pourparlers nucléaires début décembre, tandis que Donald Trump dit n’envisager aucune nouvelle action dans l’immédiat. Seule éclaircie, l’ONU juge que son projet de mécanisme pour Ormuz avance, mais il reste suspendu à un accord politique.
 
 > L’Iran verrouille le détroit d’Ormuz, Washington les ports iraniens.

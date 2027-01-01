@@ -4,7 +4,6 @@ couverture: Washington / frappe / La Havane
 chapo: Des F-35 américains ont visé le port de La Havane. L’opération touche un pays exsangue, sous embargo depuis 1962.
 date: 2026-12-28
 numero: 1
-une: oui
 rubrique: Conflits
 region: Amérique
 zone: Amérique latine
