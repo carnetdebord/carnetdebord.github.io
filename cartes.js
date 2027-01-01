@@ -29,7 +29,7 @@ function etiqueter(calque, elements, u, visible) {
     const due = (toutes && e.k === 'cap') || e.k === 'frappe';
     if (due) marquer(e);
     else if ((e.k !== 'pays' && !libre(point(e, 4 * u))) || (e.k === 'ville' && villes === 3)) continue;
-    const places = e.petit ? [[-l - 2 * d, 0], [2 * d, 0], [-l - d, h], [d, -h]] : e.k === 'pays' ? [[-l / 2, 0], [-l - d, 0], [-l / 2, h * 1.2], [-l / 2, -h * 1.2], [-l - 2 * d, -h], [d, h * 1.5]] : [[d, 0], [-l - d, 0], [-l / 2, -h * .95], [-l / 2, h * .95], [d * .7, -h * .7], [d * .7, h * .7], [-l - d * .7, -h * .7], [-l - d * .7, h * .7], [d * .4, -h * 1.1], [d * .4, h * 1.1], [-l - d * .4, -h * 1.1], [-l - d * .4, h * 1.1]];
+    const places = e.petit ? [[-l - 2 * d, 0], [2 * d, 0], [-l - d, h], [d, -h], [d, h], [-l / 2, h * 1.4], [-l / 2, -h * 1.4], [-l / 2, 0]] : e.k === 'pays' ? [[-l / 2, 0], [-l - d, 0], [-l / 2, h * 1.2], [-l / 2, -h * 1.2], [-l - 2 * d, -h], [d, h * 1.5]] : [[d, 0], [-l - d, 0], [-l / 2, -h * .95], [-l / 2, h * .95], [d * .7, -h * .7], [d * .7, h * .7], [-l - d * .7, -h * .7], [-l - d * .7, h * .7], [d * .4, -h * 1.1], [d * .4, h * 1.1], [-l - d * .4, -h * 1.1], [-l - d * .4, h * 1.1]];
     const ok = places.map(([dx, dy]) => [e.x + dx, e.y + dy]).find(([x, y]) => libre([x, y - h * .5, x + l, y + h * .5]));
     if (!ok) continue;
     if (!due && e.k !== 'pays') { marquer(e); pris.push(point(e, 6 * u)); }
