@@ -181,12 +181,13 @@ function cartographe(geo, topo) {
   const VILLES = JSON.parse(fs.readFileSync('vendor/villes.json', 'utf8'));
 
   return function carte(a, encre, fond, detail) {
-    const choix = trouver(a.pays, a.id);
-    a.codes = choix.map((p) => p.id);
+    // Champs facultatifs « carte » (pays à montrer) et « points » (Ville longitude latitude; …) : carte de situation.
+    const situation = detail && a.points, choix = trouver((situation && a.carte) || a.pays, a.id);
+    if (!situation) a.codes = choix.map((p) => p.id);
     const hi = { type: 'FeatureCollection', features: choix.map((p) => topo.feature(monde, p)) };
     const c = geo.geoCentroid(hi);
-    a.centre = a.globe ? a.globe.split(',').map(Number) : [Math.round(c[0]), Math.round(c[1] * 0.6)];
-    const proj = geo.geoAzimuthalEqualArea().rotate([-c[0], -c[1]]).precision(0.5).fitExtent([[190, 158], [610, 442]], hi);
+    if (!situation) a.centre = a.globe ? a.globe.split(',').map(Number) : [Math.round(c[0]), Math.round(c[1] * 0.6)];
+    const proj = geo.geoAzimuthalEqualArea().rotate([-c[0], -c[1]]).precision(0.5).fitExtent(situation ? [[75, 115], [725, 485]] : [[190, 158], [610, 442]], hi);
     if (proj.scale() > 5000) proj.scale(5000);
     proj.clipExtent([[-5, -5], [805, 605]]);
     const g = geo.geoPath(proj).digits(1);
@@ -199,9 +200,19 @@ function cartographe(geo, topo) {
       // Carte de l'article : capitale et grandes villes d'un pays, capitales seules s'il y en a plusieurs.
       const noms = [], mettre = (k, t, ll) => { const p = proj(ll); if (p) noms.push({ x: Math.round(p[0] * 10) / 10, y: Math.round(p[1] * 10) / 10, t, k, s: 1 }); };
       const V = a.codes.map((id) => VILLES[id]).filter(Boolean);
-      for (const v of V) mettre('cap', v.cap[0], v.cap.slice(1));
-      if (V.length === 1) V[0].v.forEach((v) => mettre('ville', v[0], v.slice(1)));
-      return `<svg class="carte" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Carte : ${esc(a.pays)}"><metadata>${JSON.stringify(noms).replace(/</g, '\\u003c')}</metadata><defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="${encre}" stroke-width=".8" stroke-opacity=".55"/></pattern><path id="l" d="${terre}"/><path id="i" d="${g(hi)}"/></defs><rect width="800" height="600" fill="${fond}"/><path d="${grille}" fill="none" stroke="${encre}" stroke-width=".8" opacity=".4"/><g fill="none" stroke-linejoin="round">${eau}</g><use href="#l" fill="${fond}"/><use href="#l" fill="url(#h)" stroke="${encre}" stroke-width="1.4"/><use href="#i" fill="${encre}" stroke="${fond}" stroke-width="1.4"/><g class="noms"></g></svg>`;
+      if (situation) {
+        for (const x of a.points.split(';')) {
+          const m = x.trim().match(/^(.+?) (-?[\d.]+) (-?[\d.]+)$/) || stop(a.id, `point illisible « ${x.trim()} » (attendu : Ville longitude latitude)`);
+          mettre('frappe', m[1], [Number(m[2]), Number(m[3])]);
+        }
+        for (const p of choix) {
+          const f = topo.feature(monde, p);
+          mettre('pays', VILLES[p.id].n, geo.geoCentroid(f));
+          if (geo.geoArea(f) < 0.002) noms[noms.length - 1].petit = 1; // nom à côté, pour ne pas cacher le pays
+        }
+      } else for (const v of V) mettre('cap', v.cap[0], v.cap.slice(1));
+      if (!situation && V.length === 1) V[0].v.forEach((v) => mettre('ville', v[0], v.slice(1)));
+      return `<svg class="carte" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Carte : ${esc(situation ? a.legende_carte || a.carte || a.pays : a.pays)}"><metadata>${JSON.stringify(noms).replace(/</g, '\\u003c')}</metadata><defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="${encre}" stroke-width=".8" stroke-opacity=".55"/></pattern><path id="l" d="${terre}"/><path id="i" d="${g(hi)}"/></defs><rect width="800" height="600" fill="${fond}"/><path d="${grille}" fill="none" stroke="${encre}" stroke-width=".8" opacity=".4"/><g fill="none" stroke-linejoin="round">${eau}</g><use href="#l" fill="${fond}"/><use href="#l" fill="url(#h)" stroke="${encre}" stroke-width="1.4"/><use href="#i" fill="${encre}" stroke="${fond}" stroke-width="1.4"/><g class="noms"></g></svg>`;
     }
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="${encre}"/></pattern><path id="l" d="${terre}"/><path id="i" d="${g(hi)}"/></defs><rect width="800" height="600" fill="${fond}"/><path d="${grille}" fill="none" stroke="${encre}" stroke-width=".8" opacity=".5"/><g fill="none" stroke-linejoin="round">${eau}</g><use href="#l" fill="${fond}"/><use href="#l" fill="url(#h)" stroke="${encre}" stroke-width="1.4"/><use href="#i" fill="${encre}" stroke="${fond}" stroke-width="1.4"/></svg>`;
   };
@@ -325,7 +336,8 @@ async function main() {
     const pale = a.une !== 'oui' && i % 2;
     fs.writeFileSync(path.join(dir, 'carte.svg'), carte(a, pale ? num.couleur : PAPIER, pale ? PAPIER : num.couleur));
     const c = corps(a.corps), carteArticle = carte(a, PAPIER, num.couleur, true);
-    if (a.image) c.marge = `<figure class="map">${carteArticle}</figure>${c.marge}`; // la photo prend la place de la carte, qui passe dans la marge
+    if (a.points) c.texte += `<figure class="situation"><div class="map">${carteArticle}</div>${a.legende_carte ? `<figcaption><i></i>${esc(a.legende_carte)}</figcaption>` : ''}</figure>`;
+    else if (a.image) c.marge = `<figure class="map">${carteArticle}</figure>${c.marge}`; // la photo prend la place de la carte, qui passe dans la marge
     const contenu = `<article><header class="open"><div><p class="k">${esc(a.rubrique)}. ${a.lieux.map((id) => `<a href="${r}#${id}">${esc(LIEUX[id].n)}</a>`).join(', ')}.${a.theme ? ` <a href="${r}#${a.theme}">${esc(LIEUX[a.theme].n)}</a>.` : ''} <time datetime="${a.date}">${a.dateTexte}</time></p><h1>${esc(a.titre)}</h1><p class="chapo">${esc(a.chapo)}</p></div>${a.image ? `<figure class="photo"><img src="${r}images/${a.image}" alt="${esc(a.alt)}"${cadrer(a)}>${a.legende || a.credit ? `<figcaption>${esc(a.legende || '')}${a.credit ? ` <span class="credit">${/^(Pixabay|Pexels|Unsplash)/.test(a.credit) ? 'Photo : ' : '© '}${esc(a.credit)}</span>` : ''}</figcaption>` : ''}</figure>` : `<figure class="map">${carteArticle}</figure>`}</header><div class="txt"><div>${c.texte}</div>${c.marge ? `<div class="marge">${c.marge}</div>` : ''}</div></article>`;
     fs.writeFileSync(path.join(dir, 'index.html'), page({ titre: `${a.titre} | ${NOM}`, desc: a.chapo, url: `${SITE}articles/${a.id}/`, racine: r, num, nav: menu(r, nums), contenu, article: a, scripts: `<script src="${r}${v('cartes.js')}" defer></script>\n` }));
   });

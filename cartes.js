@@ -1,8 +1,8 @@
 // Étiquettes des cartes : capitales et grandes villes, placées sans se chevaucher.
-// Chaque élément : { x, y, t: texte, k: 'cap' | 'ville', s: 1 }
+// Chaque élément : { x, y, t: texte, k: 'cap' | 'ville' | 'frappe' | 'pays', s: 1 }
 // Les premiers de la liste ont la priorité. « u » est la taille d'un pixel d'écran dans le dessin.
 const mesure = document.createElement('canvas').getContext('2d');
-const STYLE = { cap: ['600', 15], ville: ['400', 13.5] };
+const STYLE = { cap: ['600', 15], ville: ['400', 13.5], frappe: ['600', 15], pays: ['italic 400', 19] };
 
 function etiqueter(calque, elements, u, visible) {
   const NS = 'http://www.w3.org/2000/svg', pris = [], police = getComputedStyle(document.documentElement).getPropertyValue('--f');
@@ -14,22 +14,25 @@ function etiqueter(calque, elements, u, visible) {
   const caps = elements.filter((e) => e.k === 'cap'), toutes = caps.length <= 12;
   let villes = 0;
   if (toutes) for (const e of caps) pris.push(point(e, 3.5 * u));
+  for (const e of elements) if (e.k === 'frappe') pris.push(point(e, 7 * u));
   const marquer = (e) => {
     const c = e.s ? 'pt s' : 'pt';
-    if (e.k === 'cap') { ajouter('circle', { cx: e.x, cy: e.y, r: 4.6 * u, class: c + ' tour', 'stroke-width': 1.4 * u }); ajouter('circle', { cx: e.x, cy: e.y, r: 2 * u, class: c }); }
+    if (e.k === 'pays') return;
+    if (e.k === 'frappe') { ajouter('circle', { cx: e.x, cy: e.y, r: 9 * u, class: 'halo' }); ajouter('circle', { cx: e.x, cy: e.y, r: 4.4 * u, class: 'impact', 'stroke-width': 1.4 * u }); }
+    else if (e.k === 'cap') { ajouter('circle', { cx: e.x, cy: e.y, r: 4.6 * u, class: c + ' tour', 'stroke-width': 1.4 * u }); ajouter('circle', { cx: e.x, cy: e.y, r: 2 * u, class: c }); }
     else ajouter('circle', { cx: e.x, cy: e.y, r: 2.4 * u, class: c });
   };
   for (const e of elements) {
     const [graisse, taille] = STYLE[e.k], h = taille * u;
     mesure.font = `${graisse} ${taille}px ${police}`;
-    const l = mesure.measureText(e.t).width * u * 1.03, d = 8 * u;
-    const due = toutes && e.k === 'cap';
+    const l = mesure.measureText(e.t).width * u * 1.03, d = (e.k === 'frappe' ? 12 : 8) * u;
+    const due = (toutes && e.k === 'cap') || e.k === 'frappe';
     if (due) marquer(e);
-    else if (!libre(point(e, 4 * u)) || (e.k === 'ville' && villes === 3)) continue;
-    const places = [[d, 0], [-l - d, 0], [-l / 2, -h * .95], [-l / 2, h * .95], [d * .7, -h * .7], [d * .7, h * .7], [-l - d * .7, -h * .7], [-l - d * .7, h * .7], [d * .4, -h * 1.1], [d * .4, h * 1.1], [-l - d * .4, -h * 1.1], [-l - d * .4, h * 1.1]];
+    else if ((e.k !== 'pays' && !libre(point(e, 4 * u))) || (e.k === 'ville' && villes === 3)) continue;
+    const places = e.petit ? [[-l - 2 * d, 0], [2 * d, 0], [-l - d, h], [d, -h]] : e.k === 'pays' ? [[-l / 2, 0], [-l - d, 0], [-l / 2, h * 1.2], [-l / 2, -h * 1.2], [-l - 2 * d, -h], [d, h * 1.5]] : [[d, 0], [-l - d, 0], [-l / 2, -h * .95], [-l / 2, h * .95], [d * .7, -h * .7], [d * .7, h * .7], [-l - d * .7, -h * .7], [-l - d * .7, h * .7], [d * .4, -h * 1.1], [d * .4, h * 1.1], [-l - d * .4, -h * 1.1], [-l - d * .4, h * 1.1]];
     const ok = places.map(([dx, dy]) => [e.x + dx, e.y + dy]).find(([x, y]) => libre([x, y - h * .5, x + l, y + h * .5]));
     if (!ok) continue;
-    if (!due) { marquer(e); pris.push(point(e, 6 * u)); }
+    if (!due && e.k !== 'pays') { marquer(e); pris.push(point(e, 6 * u)); }
     if (e.k === 'ville') villes++;
     const m = due ? 1 : 5, n = due ? .46 : .7;
     pris.push([ok[0] - m * u, ok[1] - h * n, ok[0] + l + m * u, ok[1] + h * n]);
